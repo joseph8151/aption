@@ -81,12 +81,8 @@ export default function QuickFinder() {
       <Container className="flex flex-col gap-12">
         <SectionHeading eyebrow="QUICK FINDER" title="30초 만에 문제집 찾기" align="center" />
 
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
-          <QuickFinderStep
-            step={1}
-            question="어떤 시험을 준비하나요?"
-            active
-          >
+        <div className="mx-auto flex w-full max-w-2xl flex-col divide-y divide-line rounded-[8px] border border-line bg-white">
+          <QuickFinderStep step={1} question="어떤 시험을 준비하나요?" active>
             <div className="flex flex-wrap gap-2.5">
               {examOptions.map((opt) => (
                 <OptionChip
@@ -130,8 +126,8 @@ export default function QuickFinder() {
 
         {allSelected ? (
           <Reveal className="flex flex-col gap-6">
-            <p className="text-center text-sm font-extrabold uppercase tracking-[0.16em] text-navy">
-              Recommended for you
+            <p className="text-center font-display text-lg font-bold text-navy">
+              추천 문제집
             </p>
             <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
               {recommended.map((product) => (
@@ -158,12 +154,12 @@ function QuickFinderStep({
 }) {
   return (
     <div
-      className={`flex flex-col gap-4 rounded-[8px] border border-line bg-white p-6 transition-opacity duration-300 sm:p-7 ${
+      className={`flex flex-col gap-4 p-6 transition-opacity duration-300 sm:p-7 ${
         active ? "opacity-100" : "pointer-events-none opacity-40"
       }`}
     >
       <div className="flex items-center gap-3">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-extrabold text-lime-tint">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-navy text-xs font-black text-navy">
           {step}
         </span>
         <span className="text-base font-extrabold text-navy sm:text-lg">{question}</span>
@@ -190,7 +186,7 @@ function OptionChip({
       disabled={disabled}
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-sm font-bold transition ${
+      className={`inline-flex items-center gap-1.5 rounded-[6px] border px-4 py-2.5 text-sm font-bold transition ${
         active
           ? "border-navy bg-navy text-white"
           : "border-line bg-white text-ink/70 hover:border-navy/30"

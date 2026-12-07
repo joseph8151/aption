@@ -1,5 +1,5 @@
 import { interviewDocsGroups } from "@/data/midTermProducts";
-import MidTermProductCard from "./MidTermProductCard";
+import ExpandableProductGroup from "./ExpandableProductGroup";
 import Container from "./Container";
 import { midTermFontVars, midTermColors } from "@/lib/midTermFonts";
 
@@ -34,11 +34,7 @@ export default function InterviewDocsSection() {
               >
                 {group.label}
               </h3>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                {group.products.map((product) => (
-                  <MidTermProductCard key={product.slug} product={product} />
-                ))}
-              </div>
+              <ExpandableProductGroup products={group.products} />
             </div>
           ))}
         </div>
